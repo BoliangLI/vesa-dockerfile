@@ -18,5 +18,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends unzip curl \
     && curl -sL https://gosspublic.alicdn.com/ossutil/install.sh | bash \
     && rm -rf /var/lib/apt/lists/*
 
-# 安装 esa-cli
-RUN npm install -g esa-cli@latest --registry https://registry.npmjs.org/
+# 安装 esa-cli 并加入全局 PATH（软链到 /usr/local/bin，确保命令行可直接访问）
+RUN npm install -g esa-cli@latest --registry https://registry.npmmirror.com/ \
+    && ln -sf "$(npm config get prefix)/bin/esa-cli" /usr/local/bin/esa-cli
